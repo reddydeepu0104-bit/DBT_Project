@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: students_source
+    database: PRACTICE_PROJECT
+    schema: RAW_DATA
+    tables:
+      - name: Students
+        columns:
+          - name: ID
+            tests:
+              - unique
+              - not_null
+          - name: NAME
+            tests:
+              - unique
+              - not_null
+        freshness:
+          warn_after:
+            count: 2
+            period: hour
+          error_after:
+            count: 24
+            period: hour
+        loaded_at_field: etl_updated_at
+
+
